@@ -66,7 +66,7 @@
 <body>
 <main>
   <h1 dir="ltr">Piano Notes Learning Free</h1>
-  <div style="font-size:13px;color:rgb(110,125,145);margin:0 0 2px">גרסה 4.8</div>
+  <div style="font-size:13px;color:rgb(110,125,145);margin:0 0 2px">גרסה 4.9</div>
   <a href="songs.html" style="display:block;background:rgb(228,236,248);color:rgb(24,40,65);text-decoration:none;border-radius:14px;padding:12px;font-size:17px;margin:6px 0 2px">🎵 שירים קלים לפי רמות</a>
   <div id="subtitle"></div>
   <div id="score"></div>
@@ -105,7 +105,7 @@
   <button id="midi">חיבור פסנתר (MIDI)</button>
   <button id="hint">רמז: שם התו</button>
   <button id="mode"></button>
-  <footer>הצליל מעובד בדפדפן בלבד. אין הקלטה או העלאה לרשת. ההתקדמות נשמרת במכשיר זה. גרסה 4.8.</footer>
+  <footer>הצליל מעובד בדפדפן בלבד. אין הקלטה או העלאה לרשת. ההתקדמות נשמרת במכשיר זה. גרסה 4.9.</footer>
 </main>
 <div id="visits"><img src="https://visitor-badge.laobi.icu/badge?page_id=miromiro1515.piano-trainer-web&left_text=%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%99%D7%9D" alt="" onerror="this.parentNode.style.display='none'"></div>
 <script>
@@ -518,13 +518,18 @@ let wakeLock=null;
 async function holdWakeLock(){
   if(!("wakeLock" in navigator)||document.hidden||wakeLock) return;
   try{
-    wakeLock=await navigator.wakeLock.request("screen");
-    wakeLock.addEventListener("release",()=>{wakeLock=null;});
+    const l=await navigator.wakeLock.request("screen");
+    wakeLock=l;
+    l.addEventListener("release",()=>{ if(wakeLock===l) wakeLock=null; if(!document.hidden) setTimeout(holdWakeLock,500); });
   }catch(e){ wakeLock=null; }
 }
 holdWakeLock();
 document.addEventListener("pointerdown",holdWakeLock);
 document.addEventListener("keydown",holdWakeLock);
+document.addEventListener("touchstart",holdWakeLock);
+window.addEventListener("focus",holdWakeLock);
+window.addEventListener("pageshow",holdWakeLock);
+setInterval(holdWakeLock,15000);
 
 // ---- USB MIDI (Web MIDI API: Chrome/Edge on Android with a USB/OTG cable) ----
 // Connect a digital piano/keyboard by USB and play: each key press is judged
