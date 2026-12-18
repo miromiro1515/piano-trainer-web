@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>Canon in D major</h1>
-  <p class="lead" style="margin-top:-6px">גרסה 5.9</p>
+  <p class="lead" style="margin-top:-6px">גרסה 6.0</p>
   <p class="lead">לשתי ידיים: יד ימין למעלה במפתח סול, יד שמאל למטה במפתח פה.</p>
   <a class="back" href="./">חזרה לאימון התווים</a>
   <div class="tabs" id="octTabs">
@@ -46,21 +46,27 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל פסנתר מלאכותי ונקי בדפדפן. גרסה 5.9.</footer>
+  <footer>הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל נקי ויבש, בלי רעשי רקע. גרסה 6.0.</footer>
 </main>
 <script>
 "use strict";
 // Notation: bars separated by "|"; notes like E4 or E4/h (half) or C4/w (whole). Default is a quarter note.
-const LEVELS=[{id:4,title:"Canon in D major",desc:"קאנון ברה מז׳ור לשתי ידיים, בסולם רה מז׳ור (פה♯ ודו♯ בסימן המפתח).",songs:[
-  {t:"קאנון ברה מז׳ור · Canon in D major (פאכלבל)",n:"גרסה קלה מלאה לשתי ידיים. למעלה יד ימין, למטה יד שמאל עם הבס החוזר D A B F♯ G D G A",s:"R4/w | R4/w | F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5 C#5 B4 A4 | G4 F#4 G4 E4 | D4/e F#4/e A4/e G4/e F#4/e D4/e F#4/e E4/e | D4/e B3/e D4/e A4/e G4/e B4/e A4/e G4/e | F#4/e D4/e E4/e C#5/e D5/e F#5/e A5/e A4/e | B4/e G4/e A4/e F#4/e D4/e D5/e D5/e C#5/e | D5/s C#5/s D5/s D4/s C#4/s A4/s E4/s F#4/s D4/s D5/s C#5/s B4/s C#5/s F#5/s A5/s B5/s | G5/s F#5/s E5/s G5/s F#5/s E5/s D5/s C#5/s B4/s A4/s G4/s F#4/s E4/s G4/s F#4/s E4/s | D4/s E4/s F#4/s G4/s A4/s E4/s A4/s G4/s F#4/s B4/s A4/s G4/s A4/s G4/s F#4/s E4/s | D4/s B3/s B4/s C#5/s D5/s C#5/s B4/s A4/s G4/s F#4/s E4/s B4/s A4/s B4/s A4/s G4/s | D5/e R4/e C#5/e R4/e B4/e R4/e D5/e R4/e | D4/e R4/e D4/e R4/e D4/e R4/e E4/e R4/e | R4/e A4/e R4/e A4/e R4/e F#4/e R4/e A4/e | R4/e G4/e R4/e F#4/e R4/e G4/e R4/e E5/e | F#4/s A4/s A4/s A4/s A4/s A4/s A4/s A4/s F#4/s F#4/s F#4/s F#4/s F#4/s F#4/s A4/s A4/s | G4/s G4/s G4/s D5/s D5/s D5/s D5/s D5/s D5/s D5/s B4/s B4/s A4/s A4/s E5/s C#5/s | F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5/w",lh:"D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2"}
+const LEVELS=[{id:4,title:"Canon in D major",desc:"עיבוד פסנתר: יד שמאל מפרקת את האקורדים D A Bm F♯m G D G A, ויד ימין מנגנת את המנגינה והאקורדים מעליהם.",songs:[
+  {t:"קאנון ברה מז׳ור · Canon in D major (פאכלבל)",n:"פתיחה ביד שמאל, אחר כך מנגינה בחצאים, אקורדים, רבעים ושמיניות.",s:"R4/w | R4/w | R4/w | R4/w | F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D4+F#4+A4/h C#4+E4+A4/h | D4+F#4+B4/h C#4+F#4+A4/h | B3+D4+G4/h D4+F#4+A4/h | B3+D4+G4/h C#4+E4+A4/h | F#5 A5 E5 C#5 | D5 B4 C#5 A4 | B4 D5 A4 F#4 | G4 B4 C#5 E5 | D5/e F#5/e A5/e F#5/e E5/e C#5/e A4/e C#5/e | D5/e B4/e F#4/e B4/e C#5/e A4/e F#4/e A4/e | B4/e D5/e G5/e D5/e A4/e D5/e F#5/e D5/e | G4/e B4/e D5/e B4/e C#5/e E5/e A5/e E5/e | D4+F#4+A4+D5/w",lh:"D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D2/w"}
 ]}];
 const STEP={C:0,D:1,E:2,F:3,G:4,A:5,B:6}, HE={C:"דו",D:"רה",E:"מי",F:"פה",G:"סול",A:"לה",B:"סי"};
 const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 let shift=0, showNames=true, playing=null;
 function parse(s){
   return s.split("|").map(b=>b.trim().split(/\s+/).map(tok=>{
-    const m=/^([A-GR])(#?)(\d)(?:\/([hwes]))?$/.exec(tok); const L=m[1], sharp=m[2]==="#", oct=+m[3];
-    return {L,sharp,oct,midi:12*(oct+1)+SEMI[L]+(sharp?1:0),beats:m[4]==="h"?2:m[4]==="w"?4:m[4]==="e"?.5:m[4]==="s"?.25:1,rest:L==="R",step:(oct-4)*7+STEP[L]};
+    const dm=/\/([hwes])$/.exec(tok), dur=dm?dm[1]:null;
+    const pitches=tok.replace(/\/[hwes]$/,"").split("+").map(pt=>{
+      const m=/^([A-GR])(#?)(\d)$/.exec(pt); const L=m[1], sharp=m[2]==="#", oct=+m[3];
+      return {L,sharp,oct,midi:L==="R"?0:12*(oct+1)+SEMI[L]+(sharp?1:0),step:(oct-4)*7+STEP[L]};
+    });
+    const top=pitches[pitches.length-1];
+    return {L:top.L,sharp:top.sharp,oct:top.oct,midi:top.midi,pitches,
+      beats:dur==="h"?2:dur==="w"?4:dur==="e"?.5:dur==="s"?.25:1,rest:top.L==="R",step:top.step};
   }));
 }
 const wOf=b=>b>=4?2.6:b===2?1.8:b===1?1:b===.5?.62:.45;
@@ -170,10 +176,16 @@ function renderGrand(canvas,song,hi){
         for(let d=topDia+2;d<=dia;d+=2){const ly=top+(topDia-d)*gap/2;c.beginPath();c.moveTo(cx-gap*.95,ly);c.lineTo(cx+gap*.95,ly);c.stroke();}
         for(let d=topDia-10;d>=dia;d-=2){const ly=top+(topDia-d)*gap/2;c.beginPath();c.moveTo(cx-gap*.95,ly);c.lineTo(cx+gap*.95,ly);c.stroke();}
         if(n.sharp&&n.L!=="F"&&n.L!=="C"){c.fillStyle=col;c.font=`${gap*1.7}px serif`;c.textAlign="center";c.fillText("♯",cx-gap*1.05,y+gap*.55);}
-        c.save();c.translate(cx,y);c.rotate(-16*Math.PI/180);c.beginPath();c.ellipse(0,0,gap*.62,gap*.42,0,0,6.3);
-        if(n.beats>=2){c.strokeStyle=col;c.lineWidth=1.9;c.stroke();}else{c.fillStyle=col;c.fill();}c.restore();
-        if(showNames){c.fillStyle=col;c.font=`${Math.max(10,gap*1.05)}px Arial`;c.textAlign="center";
-          c.fillText(HE[n.L]+(n.sharp?"♯":""),cx,top+4*gap+gap*2.1);}
+        n.pitches.forEach(pt=>{
+          const dia=pt.oct*7+STEP[pt.L], py=top+(topDia-dia)*gap/2;
+          c.strokeStyle=line;c.lineWidth=1.1;
+          for(let d=topDia+2;d<=dia;d+=2){const ly=top+(topDia-d)*gap/2;c.beginPath();c.moveTo(cx-gap*.95,ly);c.lineTo(cx+gap*.95,ly);c.stroke();}
+          for(let d=topDia-10;d>=dia;d-=2){const ly=top+(topDia-d)*gap/2;c.beginPath();c.moveTo(cx-gap*.95,ly);c.lineTo(cx+gap*.95,ly);c.stroke();}
+          c.save();c.translate(cx,py);c.rotate(-16*Math.PI/180);c.beginPath();c.ellipse(0,0,gap*.62,gap*.42,0,0,6.3);
+          if(n.beats>=2){c.strokeStyle=col;c.lineWidth=1.9;c.stroke();}else{c.fillStyle=col;c.fill();}c.restore();
+        });
+        if(showNames&&isRH){c.fillStyle=col;c.font=`${Math.max(10,gap*1.05)}px Arial`;c.textAlign="center";
+          c.fillText(n.pitches.map(pt=>HE[pt.L]+(pt.sharp?"♯":"")).join("·"),cx,top+4*gap+gap*2.1);}
       });
       // stems + beams, grouped by beat
       let group=[],acc2=0;
@@ -247,43 +259,24 @@ function renderGrand(canvas,song,hi){
 let master=null;
 function pianoCtx(){
   const ctx=audio||(audio=new (window.AudioContext||window.webkitAudioContext)());
-  if(!master){
-    // Clean, quiet chain: gentle compression + a limiter-like stage so
-    // overlapping notes never clip into distortion on a phone speaker.
-    const out=ctx.createGain(); out.gain.value=.72; out.connect(ctx.destination);
-    const comp=ctx.createDynamicsCompressor();
-    comp.threshold.value=-12; comp.knee.value=18; comp.ratio.value=8;
-    comp.attack.value=.003; comp.release.value=.22; comp.connect(out);
-    const dry=ctx.createGain(); dry.gain.value=.92; dry.connect(comp);
-    // Short, quiet generated hall — just enough air, no mud.
-    const conv=ctx.createConvolver(), rate=ctx.sampleRate, len=Math.floor(rate*1.4);
-    const buf=ctx.createBuffer(2,len,rate);
-    for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);
-      for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}
-    conv.buffer=buf;
-    const wet=ctx.createGain(); wet.gain.value=.10;
-    const send=ctx.createGain(); send.gain.value=1;
-    send.connect(dry); send.connect(conv); conv.connect(wet); wet.connect(comp);
-    master=send;
-  }
+  if(!master){ master=ctx.createGain(); master.gain.value=.8; master.connect(ctx.destination); }
   return ctx;
 }
 function pianoNote(ctx,midi,t,dur,vel){
   const f=440*Math.pow(2,(midi-69)/12);
   const out=ctx.createGain(); out.gain.value=1;
   const lp=ctx.createBiquadFilter(); lp.type="lowpass"; lp.Q.value=.4;
-  lp.frequency.setValueAtTime(Math.min(6200,f*6),t);
-  lp.frequency.exponentialRampToValueAtTime(Math.max(750,f*1.9),t+Math.min(dur+.25,.9));
+  lp.frequency.value=Math.min(5200,Math.max(1400,f*5));
   out.connect(lp); lp.connect(master);
   // Few partials, modest level, decay tied to the note length: fast notes
   // ring briefly instead of piling up into a distorted wash.
   const ring=Math.min(1.9,Math.max(.45,dur*2.4+(midi<50?.45:0)));
-  const partials=[[1,1],[2,.30],[3,.09],[4,.025]];
+  const partials=[[1,1],[2,.18],[3,.05]];
   const oscs=partials.map(([mult,amp])=>{
     const o=ctx.createOscillator(); o.type="sine"; o.frequency.value=f*mult;
     const g=ctx.createGain(), peak=vel*amp;
     g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(peak,t+.005);
+    g.gain.linearRampToValueAtTime(peak,t+.008);
     g.gain.exponentialRampToValueAtTime(Math.max(peak*.36,.0004),t+.16);
     g.gain.exponentialRampToValueAtTime(.0003,t+ring);
     o.connect(g); g.connect(out); o.start(t); o.stop(t+ring+.05);
@@ -297,14 +290,14 @@ async function play(song,cv,btn){
   const tok={stop:false,cv,timers:[],interval:null}; playing=tok; btn.textContent="■ עצירה";
   const ctx=pianoCtx(); await ctx.resume();
   if(tok.stop)return;
-  const beat=60/92, t0=ctx.currentTime+.15;
+  const beat=60/100, t0=ctx.currentTime+.15;
   const eventsOf=(str,vel,isRH)=>{
     let t=0; const evs=[];
     parse(str).flat().forEach((n,i)=>{if(!n.rest)evs.push({n,t,i,vel,isRH}); t+=n.beats;});
     return {evs,total:t};
   };
-  const rh=eventsOf(song.s,.20,true);
-  const lh=song.lh?eventsOf(song.lh,.145,false):{evs:[],total:0};
+  const rh=eventsOf(song.s,.24,true);
+  const lh=song.lh?eventsOf(song.lh,.13,false):{evs:[],total:0};
   const all=[...rh.evs,...lh.evs].sort((a,b)=>a.t-b.t);
   // Lookahead scheduler: only a few notes exist at a time, so the phone
   // is not asked to run a thousand oscillators at once.
@@ -313,7 +306,7 @@ async function play(song,cv,btn){
     if(tok.stop)return;
     while(next<all.length && t0+all[next].t*beat < ctx.currentTime+.45){
       const e=all[next++];
-      pianoNote(ctx,e.n.midi+shift,t0+e.t*beat,e.n.beats*beat,e.vel);
+      e.n.pitches.forEach(pt=>pianoNote(ctx,pt.midi+shift,t0+e.t*beat,e.n.beats*beat,e.vel/Math.sqrt(e.n.pitches.length)));
     }
     if(next>=all.length&&tok.interval){clearInterval(tok.interval);tok.interval=null;}
   };
