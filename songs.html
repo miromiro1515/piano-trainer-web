@@ -35,8 +35,8 @@
 <body>
 <main>
   <h1>Canon in D major</h1>
-  <p class="lead" style="margin-top:-6px">גרסה 5.8</p>
-  <p class="lead">יד ימין, מפתח סול. בוחרים רמה לפי התווים שכבר לומדים באימון.</p>
+  <p class="lead" style="margin-top:-6px">גרסה 5.9</p>
+  <p class="lead">לשתי ידיים: יד ימין למעלה במפתח סול, יד שמאל למטה במפתח פה.</p>
   <a class="back" href="./">חזרה לאימון התווים</a>
   <div class="tabs" id="octTabs">
     <button data-oct="0" class="on">אוקטבה ראשונה</button>
@@ -46,7 +46,7 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.8.</footer>
+  <footer>הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל פסנתר מלאכותי ונקי בדפדפן. גרסה 5.9.</footer>
 </main>
 <script>
 "use strict";
@@ -117,8 +117,17 @@ function render(canvas,song,hi){
     if(li===L.lines.length-1){c.lineWidth=4;c.beginPath();c.moveTo(x-3,top);c.lineTo(x-3,top+4*gap);c.stroke();}
   });
 }
-let audio=null;
-function stopPlay(){ if(playing){playing.stop=true;(playing.timers||[]).forEach(clearTimeout);} playing=null; document.querySelectorAll(".song canvas").forEach(cv=>cv._r&&cv._r(-1)); document.querySelectorAll(".playbtn").forEach(b=>b.textContent="▶ השמעה"); }
+let audio=null; const activeVoices=new Set();
+function stopPlay(){
+  if(playing){playing.stop=true;(playing.timers||[]).forEach(clearTimeout);if(playing.interval)clearInterval(playing.interval);}
+  playing=null;
+  if(audio){const now=audio.currentTime;
+    activeVoices.forEach(v=>{try{v.out.gain.cancelScheduledValues(now);v.out.gain.setTargetAtTime(0,now,.015);
+      v.oscs.forEach(o=>{try{o.stop(now+.09);}catch(e){}});setTimeout(()=>{try{v.out.disconnect();}catch(e){}},140);}catch(e){}});
+    activeVoices.clear();}
+  document.querySelectorAll(".song canvas").forEach(cv=>cv._r&&cv._r(-1));
+  document.querySelectorAll(".playbtn").forEach(b=>b.textContent="▶ השמעה");
+}
 // Grand staff renderer for two-hand songs: treble + bass, aligned barlines,
 // key signature (D major), beamed eighths/sixteenths, ledger lines.
 function diaOf(n){ return n.oct*7+STEP[n.L]; }
@@ -239,16 +248,20 @@ let master=null;
 function pianoCtx(){
   const ctx=audio||(audio=new (window.AudioContext||window.webkitAudioContext)());
   if(!master){
+    // Clean, quiet chain: gentle compression + a limiter-like stage so
+    // overlapping notes never clip into distortion on a phone speaker.
+    const out=ctx.createGain(); out.gain.value=.72; out.connect(ctx.destination);
     const comp=ctx.createDynamicsCompressor();
-    comp.threshold.value=-18; comp.ratio.value=4; comp.connect(ctx.destination);
-    const dry=ctx.createGain(); dry.gain.value=.85; dry.connect(comp);
-    // generated hall reverb
-    const conv=ctx.createConvolver(), rate=ctx.sampleRate, len=rate*2.2;
+    comp.threshold.value=-12; comp.knee.value=18; comp.ratio.value=8;
+    comp.attack.value=.003; comp.release.value=.22; comp.connect(out);
+    const dry=ctx.createGain(); dry.gain.value=.92; dry.connect(comp);
+    // Short, quiet generated hall — just enough air, no mud.
+    const conv=ctx.createConvolver(), rate=ctx.sampleRate, len=Math.floor(rate*1.4);
     const buf=ctx.createBuffer(2,len,rate);
     for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);
-      for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+      for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}
     conv.buffer=buf;
-    const wet=ctx.createGain(); wet.gain.value=.28;
+    const wet=ctx.createGain(); wet.gain.value=.10;
     const send=ctx.createGain(); send.gain.value=1;
     send.connect(dry); send.connect(conv); conv.connect(wet); wet.connect(comp);
     master=send;
@@ -257,54 +270,63 @@ function pianoCtx(){
 }
 function pianoNote(ctx,midi,t,dur,vel){
   const f=440*Math.pow(2,(midi-69)/12);
-  const out=ctx.createGain(); out.gain.value=vel;
-  const lp=ctx.createBiquadFilter(); lp.type="lowpass";
-  lp.frequency.setValueAtTime(Math.min(9000,f*9),t);
-  lp.frequency.exponentialRampToValueAtTime(Math.max(900,f*2.2),t+Math.min(dur,1.6));
+  const out=ctx.createGain(); out.gain.value=1;
+  const lp=ctx.createBiquadFilter(); lp.type="lowpass"; lp.Q.value=.4;
+  lp.frequency.setValueAtTime(Math.min(6200,f*6),t);
+  lp.frequency.exponentialRampToValueAtTime(Math.max(750,f*1.9),t+Math.min(dur+.25,.9));
   out.connect(lp); lp.connect(master);
-  const partials=[[1,1,3.2],[2,.55,2.1],[3,.28,1.3],[4,.16,.85],[5,.09,.55],[6,.05,.35],[8,.025,.2]];
-  partials.forEach(([mult,amp,dec])=>{
-    const o=ctx.createOscillator(); o.type="sine";
-    o.frequency.value=f*mult*Math.sqrt(1+0.00012*mult*mult);
-    const g=ctx.createGain();
-    const peak=amp*.5, ring=Math.max(dur,Math.min(dec,2.8));
+  // Few partials, modest level, decay tied to the note length: fast notes
+  // ring briefly instead of piling up into a distorted wash.
+  const ring=Math.min(1.9,Math.max(.45,dur*2.4+(midi<50?.45:0)));
+  const partials=[[1,1],[2,.30],[3,.09],[4,.025]];
+  const oscs=partials.map(([mult,amp])=>{
+    const o=ctx.createOscillator(); o.type="sine"; o.frequency.value=f*mult;
+    const g=ctx.createGain(), peak=vel*amp;
     g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(peak,t+.004);
-    g.gain.exponentialRampToValueAtTime(peak*.32,t+.14);
-    g.gain.exponentialRampToValueAtTime(.0004,t+ring);
+    g.gain.linearRampToValueAtTime(peak,t+.005);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak*.36,.0004),t+.16);
+    g.gain.exponentialRampToValueAtTime(.0003,t+ring);
     o.connect(g); g.connect(out); o.start(t); o.stop(t+ring+.05);
+    return o;
   });
-  // hammer noise
-  const nb=ctx.createBuffer(1,ctx.sampleRate*.03,ctx.sampleRate);
-  const nd=nb.getChannelData(0);
-  for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length);
-  const ns=ctx.createBufferSource(); ns.buffer=nb;
-  const nf=ctx.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=Math.min(4500,f*4);
-  const ng=ctx.createGain(); ng.gain.value=.12;
-  ns.connect(nf); nf.connect(ng); ng.connect(out); ns.start(t);
+  const voice={out,oscs}; activeVoices.add(voice);
+  oscs[0].onended=()=>{activeVoices.delete(voice);try{out.disconnect();}catch(e){}};
 }
 async function play(song,cv,btn){
   if(playing){const same=playing.cv===cv; stopPlay(); if(same)return;}
-  const tok={stop:false,cv,timers:[]}; playing=tok; btn.textContent="■ עצירה";
+  const tok={stop:false,cv,timers:[],interval:null}; playing=tok; btn.textContent="■ עצירה";
   const ctx=pianoCtx(); await ctx.resume();
-  const beat=60/92, t0=ctx.currentTime+.12;
-  const schedule=(str,vel)=>{
+  if(tok.stop)return;
+  const beat=60/92, t0=ctx.currentTime+.15;
+  const eventsOf=(str,vel,isRH)=>{
     let t=0; const evs=[];
-    parse(str).flat().forEach((n,i)=>{evs.push({n,t,i}); t+=n.beats;});
-    evs.forEach(e=>{ if(!e.n.rest)pianoNote(ctx,e.n.midi+shift,t0+e.t*beat,e.n.beats*beat,vel); });
+    parse(str).flat().forEach((n,i)=>{if(!n.rest)evs.push({n,t,i,vel,isRH}); t+=n.beats;});
     return {evs,total:t};
   };
-  const rh=schedule(song.s,.9);
-  if(song.lh)schedule(song.lh,.75);
+  const rh=eventsOf(song.s,.20,true);
+  const lh=song.lh?eventsOf(song.lh,.145,false):{evs:[],total:0};
+  const all=[...rh.evs,...lh.evs].sort((a,b)=>a.t-b.t);
+  // Lookahead scheduler: only a few notes exist at a time, so the phone
+  // is not asked to run a thousand oscillators at once.
+  let next=0;
+  const pump=()=>{
+    if(tok.stop)return;
+    while(next<all.length && t0+all[next].t*beat < ctx.currentTime+.45){
+      const e=all[next++];
+      pianoNote(ctx,e.n.midi+shift,t0+e.t*beat,e.n.beats*beat,e.vel);
+    }
+    if(next>=all.length&&tok.interval){clearInterval(tok.interval);tok.interval=null;}
+  };
+  pump(); tok.interval=setInterval(pump,90);
   rh.evs.forEach(e=>{
     tok.timers.push(setTimeout(()=>{
       if(tok.stop)return; cv._r(e.i);
       const rect=cv.getBoundingClientRect(), prog=e.t/rh.total;
       const targetY=window.scrollY+rect.top+prog*rect.height-window.innerHeight*.38;
-      if(Math.abs(targetY-window.scrollY)>40)window.scrollTo({top:targetY,behavior:"smooth"});
-    },(t0-ctx.currentTime+e.t*beat)*1000));
+      if(Math.abs(targetY-window.scrollY)>130)window.scrollTo({top:targetY,behavior:"smooth"});
+    },Math.max(0,(t0-ctx.currentTime+e.t*beat)*1000)));
   });
-  tok.timers.push(setTimeout(()=>{if(playing===tok)stopPlay();},(t0-ctx.currentTime+rh.total*beat+.6)*1000));
+  tok.timers.push(setTimeout(()=>{if(playing===tok)stopPlay();},(t0-ctx.currentTime+rh.total*beat+1.1)*1000));
 }
 function shifted(song){ if(!shift)return song; const sh=x=>x.replace(/([A-G])(#?)(\d)/g,(m,l,h,o)=>l+h+(+o+shift/12)); return {...song,s:sh(song.s),lh:song.lh?sh(song.lh):song.lh}; }
 function build(){
