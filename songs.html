@@ -44,7 +44,7 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 4.4.</footer>
+  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.</footer>
 </main>
 <script>
 "use strict";
@@ -64,7 +64,7 @@ const LEVELS=[
   {t:"גשר לונדון · London Bridge",n:"בקצב מפושט",s:"G4 A4 G4 F4 | E4 F4 G4/h | D4 E4 F4/h | E4 F4 G4/h | G4 A4 G4 F4 | E4 F4 G4/h | D4 G4 E4 C4"}
  ]},
  {id:4,title:"רמה 4 · עם דיאזים",desc:"תווים עם סימן ♯ (דיאז) — מנגנים את הקליד השחור שמימין לתו.",songs:[
-  {t:"קאנון ברה מז׳ור · Canon in D major (פאכלבל)",n:"המנגינה המקורית של הכינור הראשון, יד ימין. הבס החוזר ביד שמאל: D A B F♯ G D G A",s:"F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5 C#5 B4 A4 | G4 F#4 G4 E4 | D4/e F#4/e A4/e G4/e F#4/e D4/e F#4/e E4/e | D4/e B3/e D4/e A4/e G4/e B4/e A4/e G4/e | F#4/e D4/e E4/e C#5/e D5/e F#5/e A5/e A4/e | B4/e G4/e A4/e F#4/e D4/e D5/e D5/e C#5/e | D5/w"}
+  {t:"קאנון ברה מז׳ור · Canon in D major (פאכלבל)",n:"גרסה קלה מלאה לשתי ידיים. למעלה יד ימין, למטה יד שמאל עם הבס החוזר D A B F♯ G D G A",s:"R4/w | R4/w | F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5 C#5 B4 A4 | G4 F#4 G4 E4 | D4/e F#4/e A4/e G4/e F#4/e D4/e F#4/e E4/e | D4/e B3/e D4/e A4/e G4/e B4/e A4/e G4/e | F#4/e D4/e E4/e C#5/e D5/e F#5/e A5/e A4/e | B4/e G4/e A4/e F#4/e D4/e D5/e D5/e C#5/e | D5/s C#5/s D5/s D4/s C#4/s A4/s E4/s F#4/s D4/s D5/s C#5/s B4/s C#5/s F#5/s A5/s B5/s | G5/s F#5/s E5/s G5/s F#5/s E5/s D5/s C#5/s B4/s A4/s G4/s F#4/s E4/s G4/s F#4/s E4/s | D4/s E4/s F#4/s G4/s A4/s E4/s A4/s G4/s F#4/s B4/s A4/s G4/s A4/s G4/s F#4/s E4/s | D4/s B3/s B4/s C#5/s D5/s C#5/s B4/s A4/s G4/s F#4/s E4/s B4/s A4/s B4/s A4/s G4/s | D5/e R4/e C#5/e R4/e B4/e R4/e D5/e R4/e | D4/e R4/e D4/e R4/e D4/e R4/e E4/e R4/e | R4/e A4/e R4/e A4/e R4/e F#4/e R4/e A4/e | R4/e G4/e R4/e F#4/e R4/e G4/e R4/e E5/e | F#4/s A4/s A4/s A4/s A4/s A4/s A4/s A4/s F#4/s F#4/s F#4/s F#4/s F#4/s F#4/s A4/s A4/s | G4/s G4/s G4/s D5/s D5/s D5/s D5/s D5/s D5/s D5/s B4/s B4/s A4/s A4/s E5/s C#5/s | F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5/w",lh:"D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3 | G3 D4 G3 A3 | D4 A3 B3 F#3"}
  ]}
 ];
 const STEP={C:0,D:1,E:2,F:3,G:4,A:5,B:6}, HE={C:"דו",D:"רה",E:"מי",F:"פה",G:"סול",A:"לה",B:"סי"};
@@ -72,7 +72,7 @@ const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 let shift=0, showNames=true, playing=null;
 function parse(s){
   return s.split("|").map(b=>b.trim().split(/\s+/).map(tok=>{
-    const m=/^([A-G])(#?)(\d)(?:\/([hw]))?$/.exec(tok); const L=m[1], sharp=m[2]==="#", oct=+m[3];
+    const m=/^([A-GR])(#?)(\d)(?:\/([hw]))?$/.exec(tok); const L=m[1], sharp=m[2]==="#", oct=+m[3];
     return {L,sharp,oct,midi:12*(oct+1)+SEMI[L]+(sharp?1:0),beats:m[4]==="h"?2:m[4]==="w"?4:1,step:(oct-4)*7+STEP[L]};
   }));
 }
@@ -112,6 +112,7 @@ function render(canvas,song,hi){
         const w=wOf(n.beats)/nw*(inner), cx=nx+w*.5; nx+=w;
         const y=top+4*gap-(n.step-2)*gap/2;
         const col=(hi===idx)?"rgb(35,96,210)":"rgb(24,40,65)";
+        if(n.rest){c.fillStyle=col;c.fillRect(cx-gap*.55,top+gap*1.6,gap*1.1,gap*.45);pos.push(1);idx++;return;}
         c.strokeStyle="rgb(72,88,110)";c.lineWidth=1.5;c.beginPath();
         for(let s=0;s>=n.step;s-=2){const ly=top+4*gap-(s-2)*gap/2;c.moveTo(cx-gap,ly);c.lineTo(cx+gap,ly);}
         for(let s=12;s<=n.step;s+=2){const ly=top+4*gap-(s-2)*gap/2;c.moveTo(cx-gap,ly);c.lineTo(cx+gap,ly);}
@@ -134,19 +135,28 @@ function stopPlay(){ if(playing){playing.stop=true;playing=null;} document.query
 async function play(song,cv,btn){
   if(playing){const same=playing.cv===cv; stopPlay(); if(same)return;}
   const tok={stop:false,cv}; playing=tok; btn.textContent="■ עצירה";
-  const notes=parse(song.s).flat(); const ctx=audio||(audio=new (window.AudioContext||window.webkitAudioContext)()); await ctx.resume();
+  const notes=parse(song.s).flat();
+  const lhNotes=song.lh?parse(song.lh).flat():[]; let lhT=0;
+  const lhEvents=lhNotes.map(n=>{const e={n,t:lhT};lhT+=n.beats;return e;}); const ctx=audio||(audio=new (window.AudioContext||window.webkitAudioContext)()); await ctx.resume();
   const beat=0.62;
   for(let i=0;i<notes.length&&!tok.stop;i++){
     cv._r(i); const n=notes[i], d=n.beats*beat;
+    const beatPos=notes.slice(0,i).reduce((a,x)=>a+x.beats,0);
+    lhEvents.filter(e=>e.t>=beatPos&&e.t<beatPos+n.beats&&!e.n.rest).forEach(e=>{
+      const o2=ctx.createOscillator(),g2=ctx.createGain(),t2=ctx.currentTime+(e.t-beatPos)*beat;
+      o2.type="triangle";o2.frequency.value=440*Math.pow(2,(e.n.midi-12+shift-69)/12);
+      g2.gain.setValueAtTime(0,t2);g2.gain.linearRampToValueAtTime(.16,t2+.02);g2.gain.exponentialRampToValueAtTime(.001,t2+e.n.beats*beat*.95);
+      o2.connect(g2);g2.connect(ctx.destination);o2.start(t2);o2.stop(t2+e.n.beats*beat);});
     const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
     o.type="triangle";o.frequency.value=440*Math.pow(2,(n.midi+shift-69)/12);
+    if(n.rest)g.gain.value=0;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
     o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d);
     await new Promise(r=>setTimeout(r,d*1000));
   }
   if(playing===tok)stopPlay();
 }
-function shifted(song){ if(!shift)return song; return {...song,s:song.s.replace(/([A-G])(\d)/g,(m,l,o)=>l+(+o+shift/12))}; }
+function shifted(song){ if(!shift)return song; const sh=x=>x.replace(/([A-G])(#?)(\d)/g,(m,l,h,o)=>l+h+(+o+shift/12)); return {...song,s:sh(song.s),lh:song.lh?sh(song.lh):song.lh}; }
 function build(){
   stopPlay();
   const list=document.getElementById("list"); list.innerHTML="";
@@ -155,10 +165,11 @@ function build(){
     const p=document.createElement("p");p.className="lvdesc";p.textContent=lv.desc+(shift?" (באוקטבה השנייה)":"");list.appendChild(p);
     lv.songs.forEach(sg=>{
       const song=shifted(sg), d=document.createElement("div"); d.className="song";
-      d.innerHTML=`<h3></h3><div class="note"></div><canvas></canvas><div class="row"><button class="playbtn">▶ השמעה</button></div>`;
+      d.innerHTML=`<h3></h3><div class="note"></div><canvas></canvas>${sg.lh?'<div class="note">יד שמאל</div><canvas class="lh"></canvas>':''}<div class="row"><button class="playbtn">▶ השמעה</button></div>`;
       d.querySelector("h3").textContent=sg.t; d.querySelector(".note").textContent=sg.n; if(!sg.n)d.querySelector(".note").remove();
       list.appendChild(d);
       const cv=d.querySelector("canvas"); cv._r=hi=>render(cv,song,hi); cv._r(-1);
+      if(sg.lh){const lcv=d.querySelector("canvas.lh"); lcv._r=()=>render(lcv,{s:shifted(sg).lh},-1); lcv._r();}
       d.querySelector(".playbtn").addEventListener("click",e=>play(song,cv,e.target));
     });
   });
