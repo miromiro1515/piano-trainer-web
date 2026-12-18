@@ -44,7 +44,7 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 4.5.</footer>
+  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 4.4.</footer>
 </main>
 <script>
 "use strict";
@@ -64,7 +64,7 @@ const LEVELS=[
   {t:"גשר לונדון · London Bridge",n:"בקצב מפושט",s:"G4 A4 G4 F4 | E4 F4 G4/h | D4 E4 F4/h | E4 F4 G4/h | G4 A4 G4 F4 | E4 F4 G4/h | D4 G4 E4 C4"}
  ]},
  {id:4,title:"רמה 4 · עם דיאזים",desc:"תווים עם סימן ♯ (דיאז) — מנגנים את הקליד השחור שמימין לתו.",songs:[
-  {t:"קאנון ברה מז׳ור · Canon in D (פאכלבל)",n:"היצירה המלאה בגרסה קלה, יד ימין: מנגינה, ואז וריאציות ברבעים ובשמיניות. הבס החוזר ביד שמאל: D A B F♯ G D G A",s:"F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5 C#5 B4 A4 | G4 F#4 G4 E4 | D4 F#4 A4 G4 | F#4 D4 F#4 E4 | D5/e F#5/e A5/e F#5/e E5/e C#5/e A4/e C#5/e | B4/e D5/e F#5/e D5/e A4/e C#5/e E5/e C#5/e | B4/e D5/e G5/e D5/e A4/e D5/e F#5/e D5/e | B4/e D5/e G5/e B5/e A5/e E5/e C#5/e E5/e | D5/e A4/e F#4/e A4/e D5/e A4/e F#4/e A4/e | B4/e F#4/e D4/e F#4/e B4/e F#4/e D4/e F#4/e | G4/e D4/e B3/e D4/e G4/e D4/e B3/e D4/e | A4/e E4/e C#4/e E4/e A4/e E4/e C#4/e E4/e | D5/w"}
+  {t:"קאנון ברה מז׳ור · Canon in D major (פאכלבל)",n:"המנגינה המפורסמת, יד ימין. הבס החוזר ביד שמאל: D A B F♯ G D G A",s:"F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5 C#5 B4 A4 | G4 F#4 G4 E4 | D4 F#4 A4 G4 | F#4 D4 F#4 E4"}
  ]}
 ];
 const STEP={C:0,D:1,E:2,F:3,G:4,A:5,B:6}, HE={C:"דו",D:"רה",E:"מי",F:"פה",G:"סול",A:"לה",B:"סי"};
@@ -72,11 +72,11 @@ const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 let shift=0, showNames=true, playing=null;
 function parse(s){
   return s.split("|").map(b=>b.trim().split(/\s+/).map(tok=>{
-    const m=/^([A-G])(#?)(\d)(?:\/([hwe]))?$/.exec(tok); const L=m[1], sharp=m[2]==="#", oct=+m[3];
-    return {L,sharp,oct,midi:12*(oct+1)+SEMI[L]+(sharp?1:0),beats:m[4]==="h"?2:m[4]==="w"?4:m[4]==="e"?.5:1,step:(oct-4)*7+STEP[L]};
+    const m=/^([A-G])(#?)(\d)(?:\/([hw]))?$/.exec(tok); const L=m[1], sharp=m[2]==="#", oct=+m[3];
+    return {L,sharp,oct,midi:12*(oct+1)+SEMI[L]+(sharp?1:0),beats:m[4]==="h"?2:m[4]==="w"?4:1,step:(oct-4)*7+STEP[L]};
   }));
 }
-const wOf=b=>b===.5?.62:b===1?1:b===2?1.8:2.6;
+const wOf=b=>b===1?1:b===2?1.8:2.6;
 function layout(bars,W,gap){
   const unit=gap*1.95, clef=gap*3.6, pad=gap*1.2, avail=W-clef-gap;
   const barW=bar=>bar.reduce((a,n)=>a+wOf(n.beats),0)*unit+pad;
@@ -119,8 +119,7 @@ function render(canvas,song,hi){
         if(n.sharp){c.fillStyle=col;c.font=`bold ${Math.max(13,gap*1.5)}px Arial`;c.textAlign="center";c.fillText("♯",cx-gap*1.05,y+gap*.5);}
         c.save();c.translate(cx,y);c.rotate(-18*Math.PI/180);c.beginPath();c.ellipse(0,0,gap*.65,gap*.42,0,0,6.3);
         if(n.beats>=2){c.strokeStyle=col;c.lineWidth=2;c.stroke();}else{c.fillStyle=col;c.fill();}c.restore();
-        if(n.beats<4){const up=n.step<6,sx=up?cx+gap*.58:cx-gap*.58,ey=y+(up?-3.2:3.2)*gap;c.strokeStyle=col;c.lineWidth=1.8;c.beginPath();c.moveTo(sx,y);c.lineTo(sx,ey);c.stroke();
-        if(n.beats===.5){c.beginPath();c.moveTo(sx,ey);c.quadraticCurveTo(sx+gap*.9,ey+(up?gap*.5:-gap*.5),sx+gap*.55,ey+(up?gap*1.3:-gap*1.3));c.stroke();}}
+        if(n.beats<4){const up=n.step<6,sx=up?cx+gap*.58:cx-gap*.58;c.strokeStyle=col;c.lineWidth=1.8;c.beginPath();c.moveTo(sx,y);c.lineTo(sx,y+(up?-3.2:3.2)*gap);c.stroke();}
         if(showNames){c.fillStyle=col;c.font=`${Math.max(11,gap*1.15)}px Arial`;c.textAlign="center";c.fillText(HE[n.L]+(n.sharp?"♯":""),cx,top+4*gap+gap*3.9+ (n.step<-2?gap*1.2:0));}
         pos.push(1);idx++;
       });
