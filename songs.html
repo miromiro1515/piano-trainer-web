@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>Canon in D major</h1>
-  <p class="lead" style="margin-top:-6px">גרסה 6.0</p>
+  <p class="lead" style="margin-top:-6px">גרסה 7.0</p>
   <p class="lead">לשתי ידיים: יד ימין למעלה במפתח סול, יד שמאל למטה במפתח פה.</p>
   <a class="back" href="./">חזרה לאימון התווים</a>
   <div class="tabs" id="octTabs">
@@ -46,13 +46,13 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל נקי ויבש, בלי רעשי רקע. גרסה 6.0.</footer>
+  <footer>הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל נקי ויבש, בלי רעשי רקע. גרסה 7.0.</footer>
 </main>
 <script>
 "use strict";
 // Notation: bars separated by "|"; notes like E4 or E4/h (half) or C4/w (whole). Default is a quarter note.
-const LEVELS=[{id:4,title:"Canon in D major",desc:"עיבוד פסנתר: יד שמאל מפרקת את האקורדים D A Bm F♯m G D G A, ויד ימין מנגנת את המנגינה והאקורדים מעליהם.",songs:[
-  {t:"קאנון ברה מז׳ור · Canon in D major (פאכלבל)",n:"פתיחה ביד שמאל, אחר כך מנגינה בחצאים, אקורדים, רבעים ושמיניות.",s:"R4/w | R4/w | R4/w | R4/w | F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D4+F#4+A4/h C#4+E4+A4/h | D4+F#4+B4/h C#4+F#4+A4/h | B3+D4+G4/h D4+F#4+A4/h | B3+D4+G4/h C#4+E4+A4/h | F#5 A5 E5 C#5 | D5 B4 C#5 A4 | B4 D5 A4 F#4 | G4 B4 C#5 E5 | D5/e F#5/e A5/e F#5/e E5/e C#5/e A4/e C#5/e | D5/e B4/e F#4/e B4/e C#5/e A4/e F#4/e A4/e | B4/e D5/e G5/e D5/e A4/e D5/e F#5/e D5/e | G4/e B4/e D5/e B4/e C#5/e E5/e A5/e E5/e | D4+F#4+A4+D5/w",lh:"D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D2/w"}
+const LEVELS=[{id:4,title:"Canon in D major",desc:"עיבוד פסנתר בקצב Larghetto, כמו בתווים ששלחת: מנגינה בחצאים מהתיבה הראשונה, אחר כך דואטים בטרצות, שמיניות וריצות שש־עשריות, ויד שמאל מפרקת את האקורדים D A Bm F♯m G D G A.",songs:[
+  {t:"קאנון ברה מז׳ור · Canon in D major (פאכלבל)",n:"Larghetto. חצאים, טרצות, שמיניות ושש־עשריות מעל ארפג׳ו ביד שמאל.",s:"F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5+F#5/h C#5+E5/h | B4+D5/h A4+C#5/h | G4+B4/h F#4+A4/h | G4+B4/h C#5+E5/h | D5+F#5/e C#5+E5/e B4+D5/e A4+C#5/e G4+B4/e F#4+A4/e G4+B4/e A4+C#5/e | B4+D5/e A4+C#5/e G4+B4/e F#4+A4/e E4+G4/e D4+F#4/e E4+G4/e C#4+E4/e | F#4+A4/e G4+B4/e A4+C#5/e B4+D5/e C#5+E5/e D5+F#5/e E5+G5/e D5+F#5/e | B4+D5/e A4+C#5/e G4+B4/e F#4+A4/e E4+G4 D4+F#4 | F#5/s E5/s D5/s C#5/s B4/s A4/s B4/s C#5/s D5/s C#5/s B4/s A4/s G4/s F#4/s G4/s E4/s | F#4/s G4/s A4/s B4/s C#5/s D5/s E5/s F#5/s G5/s F#5/s E5/s D5/s C#5/s B4/s A4/s B4/s | D4/e F#4/e A4/e G4/e F#4/e D4/e F#4/e E4/e | D4/e B3/e D4/e A4/e G4/e B4/e A4/e G4/e | D4+F#4/e E4+G4/e F#4+A4/e G4+B4/e A4/s B4/s C#5/s D5/s E5/s D5/s C#5/s B4/s | B4+D5/e A4+C#5/e G4+B4/e F#4+A4/e E4+G4 F#4+A4 | D4+F#4+A4+D5/w",lh:"D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e F#3/e A3/e D4/e A2/e C#3/e E3/e A3/e | B2/e D3/e F#3/e B3/e F#2/e A2/e C#3/e F#3/e | G2/e B2/e D3/e G3/e D2/e F#2/e A2/e D3/e | G2/e B2/e D3/e G3/e A2/e C#3/e E3/e A3/e | D3/e A3/e D4/e A3/e A2/e E3/e A3/e E3/e | B2/e F#3/e B3/e F#3/e F#2/e C#3/e F#3/e C#3/e | G2/e D3/e G3/e D3/e D2/e A2/e D3/e A2/e | G2/e D3/e G3/e D3/e A2/e E3/e A3/e E3/e | D3/e A3/e D4/e A3/e A2/e E3/e A3/e E3/e | B2/e F#3/e B3/e F#3/e F#2/e C#3/e F#3/e C#3/e | D2/w"}
 ]}];
 const STEP={C:0,D:1,E:2,F:3,G:4,A:5,B:6}, HE={C:"דו",D:"רה",E:"מי",F:"פה",G:"סול",A:"לה",B:"סי"};
 const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -184,7 +184,7 @@ function renderGrand(canvas,song,hi){
           c.save();c.translate(cx,py);c.rotate(-16*Math.PI/180);c.beginPath();c.ellipse(0,0,gap*.62,gap*.42,0,0,6.3);
           if(n.beats>=2){c.strokeStyle=col;c.lineWidth=1.9;c.stroke();}else{c.fillStyle=col;c.fill();}c.restore();
         });
-        if(showNames&&isRH){c.fillStyle=col;c.font=`${Math.max(10,gap*1.05)}px Arial`;c.textAlign="center";
+        if(showNames&&isRH&&n.beats>=.5){c.fillStyle=col;c.font=`${Math.max(10,gap*1.05)}px Arial`;c.textAlign="center";
           c.fillText(n.pitches.map(pt=>HE[pt.L]+(pt.sharp?"♯":"")).join("·"),cx,top+4*gap+gap*2.1);}
       });
       // stems + beams, grouped by beat
@@ -290,7 +290,7 @@ async function play(song,cv,btn){
   const tok={stop:false,cv,timers:[],interval:null}; playing=tok; btn.textContent="■ עצירה";
   const ctx=pianoCtx(); await ctx.resume();
   if(tok.stop)return;
-  const beat=60/100, t0=ctx.currentTime+.15;
+  const beat=60/72, t0=ctx.currentTime+.15;
   const eventsOf=(str,vel,isRH)=>{
     let t=0; const evs=[];
     parse(str).flat().forEach((n,i)=>{if(!n.rest)evs.push({n,t,i,vel,isRH}); t+=n.beats;});
