@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>Canon in D major</h1>
-  <p class="lead" style="margin-top:-6px">גרסה 5.7</p>
+  <p class="lead" style="margin-top:-6px">גרסה 5.8</p>
   <p class="lead">יד ימין, מפתח סול. בוחרים רמה לפי התווים שכבר לומדים באימון.</p>
   <a class="back" href="./">חזרה לאימון התווים</a>
   <div class="tabs" id="octTabs">
@@ -46,7 +46,7 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.7.</footer>
+  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.8.</footer>
 </main>
 <script>
 "use strict";
@@ -297,7 +297,12 @@ async function play(song,cv,btn){
   const rh=schedule(song.s,.9);
   if(song.lh)schedule(song.lh,.75);
   rh.evs.forEach(e=>{
-    tok.timers.push(setTimeout(()=>{if(!tok.stop)cv._r(e.i);},(t0-ctx.currentTime+e.t*beat)*1000));
+    tok.timers.push(setTimeout(()=>{
+      if(tok.stop)return; cv._r(e.i);
+      const rect=cv.getBoundingClientRect(), prog=e.t/rh.total;
+      const targetY=window.scrollY+rect.top+prog*rect.height-window.innerHeight*.38;
+      if(Math.abs(targetY-window.scrollY)>40)window.scrollTo({top:targetY,behavior:"smooth"});
+    },(t0-ctx.currentTime+e.t*beat)*1000));
   });
   tok.timers.push(setTimeout(()=>{if(playing===tok)stopPlay();},(t0-ctx.currentTime+rh.total*beat+.6)*1000));
 }
