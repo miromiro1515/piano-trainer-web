@@ -34,8 +34,8 @@
 </head>
 <body>
 <main>
-  <h1>שירים קלים לפי רמות</h1>
-  <p class="lead" style="margin-top:-6px">גרסה 5.6</p>
+  <h1>Canon in D major</h1>
+  <p class="lead" style="margin-top:-6px">גרסה 5.7</p>
   <p class="lead">יד ימין, מפתח סול. בוחרים רמה לפי התווים שכבר לומדים באימון.</p>
   <a class="back" href="./">חזרה לאימון התווים</a>
   <div class="tabs" id="octTabs">
@@ -46,29 +46,14 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.6.</footer>
+  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.7.</footer>
 </main>
 <script>
 "use strict";
 // Notation: bars separated by "|"; notes like E4 or E4/h (half) or C4/w (whole). Default is a quarter note.
-const LEVELS=[
- {id:1,title:"רמה 1 · דו רה מי",desc:"רק שלושה תווים: דו, רה, מי.",songs:[
-  {t:"חם ים צלב · Hot Cross Buns",n:"הכפתורים החמים",s:"E4 D4 C4/h | E4 D4 C4/h | C4 C4 C4 C4 | D4 D4 D4 D4 | E4 D4 C4/h"},
-  {t:"לאור הירח · Au clair de la lune",n:"שיר ילדים צרפתי עתיק",s:"C4 C4 C4 D4 | E4/h D4/h | C4 E4 D4 D4 | C4/w"}
- ]},
- {id:2,title:"רמה 2 · עד סול",desc:"חמישה תווים: דו, רה, מי, פה, סול.",songs:[
-  {t:"למרי היה כבשה · Mary Had a Little Lamb",n:"",s:"E4 D4 C4 D4 | E4 E4 E4/h | D4 D4 D4/h | E4 G4 G4/h | E4 D4 C4 D4 | E4 E4 E4 E4 | D4 D4 E4 D4 | C4/w"},
-  {t:"ההמנון לשמחה · Ode to Joy (בטהובן)",n:"הנושא המפורסם, בקצב פשוט",s:"E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4 D4 D4/h | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4 C4 C4/h"},
-  {t:"פעמוני הכסף · Jingle Bells",n:"הפזמון, מפושט",s:"E4 E4 E4/h | E4 E4 E4/h | E4 G4 C4 D4 | E4/w | F4 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 D4 E4 | D4/h G4/h"}
- ]},
- {id:3,title:"רמה 3 · כל האוקטבה",desc:"כל התווים מדו עד דו.",songs:[
-  {t:"נצנצי כוכב קטן · Twinkle Twinkle",n:"",s:"C4 C4 G4 G4 | A4 A4 G4/h | F4 F4 E4 E4 | D4 D4 C4/h | G4 G4 F4 F4 | E4 E4 D4/h | G4 G4 F4 F4 | E4 E4 D4/h | C4 C4 G4 G4 | A4 A4 G4/h | F4 F4 E4 E4 | D4 D4 C4/h"},
-  {t:"גשר לונדון · London Bridge",n:"בקצב מפושט",s:"G4 A4 G4 F4 | E4 F4 G4/h | D4 E4 F4/h | E4 F4 G4/h | G4 A4 G4 F4 | E4 F4 G4/h | D4 G4 E4 C4"}
- ]},
- {id:4,title:"רמה 4 · עם דיאזים",desc:"תווים עם סימן ♯ (דיאז) — מנגנים את הקליד השחור שמימין לתו.",songs:[
+const LEVELS=[{id:4,title:"Canon in D major",desc:"קאנון ברה מז׳ור לשתי ידיים, בסולם רה מז׳ור (פה♯ ודו♯ בסימן המפתח).",songs:[
   {t:"קאנון ברה מז׳ור · Canon in D major (פאכלבל)",n:"גרסה קלה מלאה לשתי ידיים. למעלה יד ימין, למטה יד שמאל עם הבס החוזר D A B F♯ G D G A",s:"R4/w | R4/w | F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5 C#5 B4 A4 | G4 F#4 G4 E4 | D4/e F#4/e A4/e G4/e F#4/e D4/e F#4/e E4/e | D4/e B3/e D4/e A4/e G4/e B4/e A4/e G4/e | F#4/e D4/e E4/e C#5/e D5/e F#5/e A5/e A4/e | B4/e G4/e A4/e F#4/e D4/e D5/e D5/e C#5/e | D5/s C#5/s D5/s D4/s C#4/s A4/s E4/s F#4/s D4/s D5/s C#5/s B4/s C#5/s F#5/s A5/s B5/s | G5/s F#5/s E5/s G5/s F#5/s E5/s D5/s C#5/s B4/s A4/s G4/s F#4/s E4/s G4/s F#4/s E4/s | D4/s E4/s F#4/s G4/s A4/s E4/s A4/s G4/s F#4/s B4/s A4/s G4/s A4/s G4/s F#4/s E4/s | D4/s B3/s B4/s C#5/s D5/s C#5/s B4/s A4/s G4/s F#4/s E4/s B4/s A4/s B4/s A4/s G4/s | D5/e R4/e C#5/e R4/e B4/e R4/e D5/e R4/e | D4/e R4/e D4/e R4/e D4/e R4/e E4/e R4/e | R4/e A4/e R4/e A4/e R4/e F#4/e R4/e A4/e | R4/e G4/e R4/e F#4/e R4/e G4/e R4/e E5/e | F#4/s A4/s A4/s A4/s A4/s A4/s A4/s A4/s F#4/s F#4/s F#4/s F#4/s F#4/s F#4/s A4/s A4/s | G4/s G4/s G4/s D5/s D5/s D5/s D5/s D5/s D5/s D5/s B4/s B4/s A4/s A4/s E5/s C#5/s | F#5/h E5/h | D5/h C#5/h | B4/h A4/h | B4/h C#5/h | D5/w",lh:"D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2 | G2 D3 G2 A2 | D3 A2 B2 F#2"}
- ]}
-];
+]}];
 const STEP={C:0,D:1,E:2,F:3,G:4,A:5,B:6}, HE={C:"דו",D:"רה",E:"מי",F:"פה",G:"סול",A:"לה",B:"סי"};
 const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 let shift=0, showNames=true, playing=null;
@@ -133,7 +118,7 @@ function render(canvas,song,hi){
   });
 }
 let audio=null;
-function stopPlay(){ if(playing){playing.stop=true;playing=null;} document.querySelectorAll(".song canvas").forEach(cv=>cv._r&&cv._r(-1)); document.querySelectorAll(".playbtn").forEach(b=>b.textContent="▶ השמעה"); }
+function stopPlay(){ if(playing){playing.stop=true;(playing.timers||[]).forEach(clearTimeout);} playing=null; document.querySelectorAll(".song canvas").forEach(cv=>cv._r&&cv._r(-1)); document.querySelectorAll(".playbtn").forEach(b=>b.textContent="▶ השמעה"); }
 // Grand staff renderer for two-hand songs: treble + bass, aligned barlines,
 // key signature (D major), beamed eighths/sixteenths, ledger lines.
 function diaOf(n){ return n.oct*7+STEP[n.L]; }
@@ -250,29 +235,71 @@ function renderGrand(canvas,song,hi){
     drawNotes(barPos.map(p=>({notes:lh[p.bi]||[],x:p.x,w:p.w})),bassTop,26,22,false,0);
   });
 }
+let master=null;
+function pianoCtx(){
+  const ctx=audio||(audio=new (window.AudioContext||window.webkitAudioContext)());
+  if(!master){
+    const comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-18; comp.ratio.value=4; comp.connect(ctx.destination);
+    const dry=ctx.createGain(); dry.gain.value=.85; dry.connect(comp);
+    // generated hall reverb
+    const conv=ctx.createConvolver(), rate=ctx.sampleRate, len=rate*2.2;
+    const buf=ctx.createBuffer(2,len,rate);
+    for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);
+      for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+    conv.buffer=buf;
+    const wet=ctx.createGain(); wet.gain.value=.28;
+    const send=ctx.createGain(); send.gain.value=1;
+    send.connect(dry); send.connect(conv); conv.connect(wet); wet.connect(comp);
+    master=send;
+  }
+  return ctx;
+}
+function pianoNote(ctx,midi,t,dur,vel){
+  const f=440*Math.pow(2,(midi-69)/12);
+  const out=ctx.createGain(); out.gain.value=vel;
+  const lp=ctx.createBiquadFilter(); lp.type="lowpass";
+  lp.frequency.setValueAtTime(Math.min(9000,f*9),t);
+  lp.frequency.exponentialRampToValueAtTime(Math.max(900,f*2.2),t+Math.min(dur,1.6));
+  out.connect(lp); lp.connect(master);
+  const partials=[[1,1,3.2],[2,.55,2.1],[3,.28,1.3],[4,.16,.85],[5,.09,.55],[6,.05,.35],[8,.025,.2]];
+  partials.forEach(([mult,amp,dec])=>{
+    const o=ctx.createOscillator(); o.type="sine";
+    o.frequency.value=f*mult*Math.sqrt(1+0.00012*mult*mult);
+    const g=ctx.createGain();
+    const peak=amp*.5, ring=Math.max(dur,Math.min(dec,2.8));
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(peak,t+.004);
+    g.gain.exponentialRampToValueAtTime(peak*.32,t+.14);
+    g.gain.exponentialRampToValueAtTime(.0004,t+ring);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t+ring+.05);
+  });
+  // hammer noise
+  const nb=ctx.createBuffer(1,ctx.sampleRate*.03,ctx.sampleRate);
+  const nd=nb.getChannelData(0);
+  for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length);
+  const ns=ctx.createBufferSource(); ns.buffer=nb;
+  const nf=ctx.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=Math.min(4500,f*4);
+  const ng=ctx.createGain(); ng.gain.value=.12;
+  ns.connect(nf); nf.connect(ng); ng.connect(out); ns.start(t);
+}
 async function play(song,cv,btn){
   if(playing){const same=playing.cv===cv; stopPlay(); if(same)return;}
-  const tok={stop:false,cv}; playing=tok; btn.textContent="■ עצירה";
-  const notes=parse(song.s).flat();
-  const lhNotes=song.lh?parse(song.lh).flat():[]; let lhT=0;
-  const lhEvents=lhNotes.map(n=>{const e={n,t:lhT};lhT+=n.beats;return e;}); const ctx=audio||(audio=new (window.AudioContext||window.webkitAudioContext)()); await ctx.resume();
-  const beat=0.62;
-  for(let i=0;i<notes.length&&!tok.stop;i++){
-    cv._r(i); const n=notes[i], d=n.beats*beat;
-    const beatPos=notes.slice(0,i).reduce((a,x)=>a+x.beats,0);
-    lhEvents.filter(e=>e.t>=beatPos&&e.t<beatPos+n.beats&&!e.n.rest).forEach(e=>{
-      const o2=ctx.createOscillator(),g2=ctx.createGain(),t2=ctx.currentTime+(e.t-beatPos)*beat;
-      o2.type="triangle";o2.frequency.value=440*Math.pow(2,(e.n.midi+shift-69)/12);
-      g2.gain.setValueAtTime(0,t2);g2.gain.linearRampToValueAtTime(.16,t2+.02);g2.gain.exponentialRampToValueAtTime(.001,t2+e.n.beats*beat*.95);
-      o2.connect(g2);g2.connect(ctx.destination);o2.start(t2);o2.stop(t2+e.n.beats*beat);});
-    const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
-    o.type="triangle";o.frequency.value=440*Math.pow(2,(n.midi+shift-69)/12);
-    if(n.rest)g.gain.value=0;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
-    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d);
-    await new Promise(r=>setTimeout(r,d*1000));
-  }
-  if(playing===tok)stopPlay();
+  const tok={stop:false,cv,timers:[]}; playing=tok; btn.textContent="■ עצירה";
+  const ctx=pianoCtx(); await ctx.resume();
+  const beat=60/92, t0=ctx.currentTime+.12;
+  const schedule=(str,vel)=>{
+    let t=0; const evs=[];
+    parse(str).flat().forEach((n,i)=>{evs.push({n,t,i}); t+=n.beats;});
+    evs.forEach(e=>{ if(!e.n.rest)pianoNote(ctx,e.n.midi+shift,t0+e.t*beat,e.n.beats*beat,vel); });
+    return {evs,total:t};
+  };
+  const rh=schedule(song.s,.9);
+  if(song.lh)schedule(song.lh,.75);
+  rh.evs.forEach(e=>{
+    tok.timers.push(setTimeout(()=>{if(!tok.stop)cv._r(e.i);},(t0-ctx.currentTime+e.t*beat)*1000));
+  });
+  tok.timers.push(setTimeout(()=>{if(playing===tok)stopPlay();},(t0-ctx.currentTime+rh.total*beat+.6)*1000));
 }
 function shifted(song){ if(!shift)return song; const sh=x=>x.replace(/([A-G])(#?)(\d)/g,(m,l,h,o)=>l+h+(+o+shift/12)); return {...song,s:sh(song.s),lh:song.lh?sh(song.lh):song.lh}; }
 function build(){
@@ -283,7 +310,7 @@ function build(){
     const p=document.createElement("p");p.className="lvdesc";p.textContent=lv.desc+(shift?" (באוקטבה השנייה)":"");list.appendChild(p);
     lv.songs.forEach(sg=>{
       const song=shifted(sg), d=document.createElement("div"); d.className="song";
-      d.innerHTML=`<h3></h3><div class="note"></div><canvas></canvas><div class="row"><button class="playbtn">▶ השמעה</button></div>`;
+      d.innerHTML=`<h3></h3><div class="note"></div><div class="row"><button class="playbtn">▶ השמעה</button></div><canvas></canvas>`;
       d.querySelector("h3").textContent=sg.t; d.querySelector(".note").textContent=sg.n; if(!sg.n)d.querySelector(".note").remove();
       list.appendChild(d);
       const cv=d.querySelector("canvas"); cv._r=hi=>sg.lh?renderGrand(cv,song,hi):render(cv,song,hi); cv._r(-1);
