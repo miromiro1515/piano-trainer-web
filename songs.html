@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>שירים קלים לפי רמות</h1>
-  <p class="lead" style="margin-top:-6px">גרסה 5.5</p>
+  <p class="lead" style="margin-top:-6px">גרסה 5.6</p>
   <p class="lead">יד ימין, מפתח סול. בוחרים רמה לפי התווים שכבר לומדים באימון.</p>
   <a class="back" href="./">חזרה לאימון התווים</a>
   <div class="tabs" id="octTabs">
@@ -46,7 +46,7 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.5.</footer>
+  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.6.</footer>
 </main>
 <script>
 "use strict";
@@ -140,7 +140,7 @@ function diaOf(n){ return n.oct*7+STEP[n.L]; }
 function renderGrand(canvas,song,hi){
   const rh=parse(song.s), lh=parse(song.lh), dpr=window.devicePixelRatio||1;
   const W=canvas.clientWidth||340, gap=Math.max(7,Math.min(9.5,W/38));
-  const left=gap*.6, right=W-gap*.6, clefW=gap*4.6;
+  const left=gap*.6, right=W-gap*.6, clefW=gap*5.3;
   // systems: 2 bars each, 1 bar when dense
   const dense=b=>b.reduce((a,n)=>a+(n.beats<=.25?1.6:n.beats<=.5?1.15:.8),0);
   const systems=[]; let cur=[],curW=0;
@@ -175,7 +175,7 @@ function renderGrand(canvas,song,hi){
         c.strokeStyle=line;c.lineWidth=1.1;
         for(let d=topDia+2;d<=dia;d+=2){const ly=top+(topDia-d)*gap/2;c.beginPath();c.moveTo(cx-gap*.95,ly);c.lineTo(cx+gap*.95,ly);c.stroke();}
         for(let d=topDia-10;d>=dia;d-=2){const ly=top+(topDia-d)*gap/2;c.beginPath();c.moveTo(cx-gap*.95,ly);c.lineTo(cx+gap*.95,ly);c.stroke();}
-        if(n.sharp){c.fillStyle=col;c.font=`${gap*1.7}px serif`;c.textAlign="center";c.fillText("♯",cx-gap*1.05,y+gap*.55);}
+        if(n.sharp&&n.L!=="F"&&n.L!=="C"){c.fillStyle=col;c.font=`${gap*1.7}px serif`;c.textAlign="center";c.fillText("♯",cx-gap*1.05,y+gap*.55);}
         c.save();c.translate(cx,y);c.rotate(-16*Math.PI/180);c.beginPath();c.ellipse(0,0,gap*.62,gap*.42,0,0,6.3);
         if(n.beats>=2){c.strokeStyle=col;c.lineWidth=1.9;c.stroke();}else{c.fillStyle=col;c.fill();}c.restore();
         if(showNames){c.fillStyle=col;c.font=`${Math.max(10,gap*1.05)}px Arial`;c.textAlign="center";
@@ -233,6 +233,9 @@ function renderGrand(canvas,song,hi){
     c.font=`${gap*1.9}px serif`;
     c.fillText("♯",left+gap*2.75,top+gap*.55); c.fillText("♯",left+gap*3.65,top+gap*1.55);
     c.fillText("♯",left+gap*2.75,bassTop+gap*1.55); c.fillText("♯",left+gap*3.65,bassTop+gap*.55);
+    if(si===0){c.font=`bold ${gap*2.1}px serif`;
+      c.fillText("4",left+gap*4.55,top+gap*1.75);c.fillText("4",left+gap*4.55,top+gap*3.75);
+      c.fillText("4",left+gap*4.55,bassTop+gap*1.75);c.fillText("4",left+gap*4.55,bassTop+gap*3.75);}
     // bar widths proportional to density
     const avail=right-left-clefW, weights=sys.map(i=>Math.max(dense(rh[i]),3.2));
     const tw=weights.reduce((a,b)=>a+b,0);
