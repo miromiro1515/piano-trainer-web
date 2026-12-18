@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>שירים קלים לפי רמות</h1>
-  <p class="lead" style="margin-top:-6px">גרסה 5.4</p>
+  <p class="lead" style="margin-top:-6px">גרסה 5.5</p>
   <p class="lead">יד ימין, מפתח סול. בוחרים רמה לפי התווים שכבר לומדים באימון.</p>
   <a class="back" href="./">חזרה לאימון התווים</a>
   <div class="tabs" id="octTabs">
@@ -46,7 +46,7 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.4.</footer>
+  <footer>שירי עם ושירי ילדים ישנים. הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל מלאכותי בדפדפן. גרסה 5.5.</footer>
 </main>
 <script>
 "use strict";
@@ -74,11 +74,11 @@ const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 let shift=0, showNames=true, playing=null;
 function parse(s){
   return s.split("|").map(b=>b.trim().split(/\s+/).map(tok=>{
-    const m=/^([A-GR])(#?)(\d)(?:\/([hw]))?$/.exec(tok); const L=m[1], sharp=m[2]==="#", oct=+m[3];
-    return {L,sharp,oct,midi:12*(oct+1)+SEMI[L]+(sharp?1:0),beats:m[4]==="h"?2:m[4]==="w"?4:1,step:(oct-4)*7+STEP[L]};
+    const m=/^([A-GR])(#?)(\d)(?:\/([hwes]))?$/.exec(tok); const L=m[1], sharp=m[2]==="#", oct=+m[3];
+    return {L,sharp,oct,midi:12*(oct+1)+SEMI[L]+(sharp?1:0),beats:m[4]==="h"?2:m[4]==="w"?4:m[4]==="e"?.5:m[4]==="s"?.25:1,rest:L==="R",step:(oct-4)*7+STEP[L]};
   }));
 }
-const wOf=b=>b===1?1:b===2?1.8:2.6;
+const wOf=b=>b>=4?2.6:b===2?1.8:b===1?1:b===.5?.62:.45;
 function layout(bars,W,gap){
   const unit=gap*1.95, clef=gap*3.6, pad=gap*1.2, avail=W-clef-gap;
   const barW=bar=>bar.reduce((a,n)=>a+wOf(n.beats),0)*unit+pad;
