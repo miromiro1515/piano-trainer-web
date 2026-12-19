@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>Canon in D major</h1>
-  <p class="lead" style="margin-top:-6px">גרסה 7.2</p>
+  <p class="lead" style="margin-top:-6px">גרסה 7.3</p>
   <p class="lead">לשתי ידיים: יד ימין למעלה במפתח סול, יד שמאל למטה במפתח פה.</p>
   <a class="back" href="./">חזרה לאימון התווים</a>
   <div class="tabs" id="octTabs">
@@ -46,7 +46,7 @@
     <label><input type="checkbox" id="showNames" checked> שמות התווים מתחת לתווים</label>
   </div>
   <div id="list"></div>
-  <footer>הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל נקי ויבש, בלי רעשי רקע. גרסה 7.2.</footer>
+  <footer>הקצב מפושט כדי להקל על הקריאה. ההשמעה היא צליל נקי ויבש, בלי רעשי רקע. גרסה 7.3.</footer>
 </main>
 <script>
 "use strict";
@@ -247,6 +247,8 @@ function renderGrand(canvas,song,hi){
     const tw=weights.reduce((a,b)=>a+b,0);
     let x=left+clefW; const barPos=sys.map((bi,k)=>{const w=avail*weights[k]/tw;const p={bi,x,w};x+=w;return p;});
     barPos.forEach(({bi,x,w})=>{
+      c.fillStyle="#2563eb";c.font=`bold ${Math.max(11,gap*1.25)}px Arial`;c.textAlign="left";
+      c.fillText(String(bi+1),x+3,top-gap*.75);
       c.strokeStyle=line;c.lineWidth=1.2;c.beginPath();c.moveTo(x+w,top);c.lineTo(x+w,top+4*gap);c.stroke();
       c.beginPath();c.moveTo(x+w,bassTop);c.lineTo(x+w,bassTop+4*gap);c.stroke();
     });
